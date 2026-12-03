@@ -1,5 +1,5 @@
 void Main {
-    ArrayList<Restaurant> restaurants = new ArrayList<>();
+    
     System.out.println("Name: Burger Bar");
     System.out.println("Rating: 4.5 stars");
     System.out.println("Price Range: $20-40");
