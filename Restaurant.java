@@ -1,5 +1,4 @@
-Void Main {
-    
+  
 public class Restaurant {
 
     // Private data fields
@@ -48,4 +47,4 @@ public class Restaurant {
                "\nRating: " + rating;
     }
 }
-}
+
