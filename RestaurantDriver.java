@@ -18,7 +18,7 @@ public class RestaurantDriver {
     public static void loadRestaurants(ArrayList<Restaurant> restaurants)
             throws FileNotFoundException {
 
-        File file = new File("restaurants.txt");
+        File file = new File("restaurant.txt");
         Scanner fileScanner = new Scanner(file);
 
         while (fileScanner.hasNextLine()) {
