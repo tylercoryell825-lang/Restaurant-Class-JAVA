@@ -1,49 +1,49 @@
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
 
 public class RestaurantDriver {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws FileNotFoundException {
 
-        Scanner input = new Scanner(System.in);
-
-        // ArrayList to store Restaurant objects
         ArrayList<Restaurant> restaurants = new ArrayList<>();
 
-        System.out.print("How many restaurants would you like to enter? ");
-        int numRestaurants = input.nextInt();
-        input.nextLine(); // clear newline
+        loadRestaurants(restaurants);
 
-        for (int i = 1; i <= numRestaurants; i++) {
+        printRandomRestaurant(restaurants);
+    }
 
-            System.out.println("\nRestaurant #" + i);
+    public static void loadRestaurants(ArrayList<Restaurant> restaurants)
+            throws FileNotFoundException {
 
-            System.out.print("Enter restaurant name: ");
-            String name = input.nextLine();
+        File file = new File("restaurants.txt");
+        Scanner fileScanner = new Scanner(file);
 
-            System.out.print("Enter cuisine type: ");
-            String cuisine = input.nextLine();
+        while (fileScanner.hasNextLine()) {
 
-            System.out.print("Enter rating: ");
-            double rating = input.nextDouble();
-            input.nextLine(); // clear newline
+            String name = fileScanner.nextLine();
+            String cuisine = fileScanner.nextLine();
+            double rating = Double.parseDouble(fileScanner.nextLine());
 
-            // Instantiate Restaurant object
             Restaurant restaurant =
                     new Restaurant(name, cuisine, rating);
 
-            // Add object to ArrayList
             restaurants.add(restaurant);
         }
 
-        System.out.println("\n----- RESTAURANT LIST -----");
+        fileScanner.close();
+    }
 
-        // Display all restaurants using toString()
-        for (Restaurant restaurant : restaurants) {
-            System.out.println(restaurant);
-            System.out.println("--------------------------");
-        }
+    public static void printRandomRestaurant(
+            ArrayList<Restaurant> restaurants) {
 
-        input.close();
+        Random random = new Random();
+
+        int index = random.nextInt(restaurants.size());
+
+        System.out.println("Random Restaurant:");
+        System.out.println(restaurants.get(index));
     }
 }
