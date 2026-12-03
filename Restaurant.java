@@ -1,4 +1,4 @@
-Void main
+Void Main {
     
 public class Restaurant {
 
@@ -47,4 +47,5 @@ public class Restaurant {
                "\nCuisine Type: " + cuisine +
                "\nRating: " + rating;
     }
+}
 }
