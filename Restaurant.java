@@ -1,3 +1,5 @@
+Void main
+    
 public class Restaurant {
 
     // Private data fields
